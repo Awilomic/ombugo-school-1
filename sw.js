@@ -1,0 +1,4 @@
+const CACHE='ombugo-lp-offline-v54';const FILES=['./','./index.html','./docs.js','./exams.js','./exam0.bin','./exam1.bin','./exam2.bin','./exam3.bin','./exam4.bin','./exam5.bin','./exam6.bin','./exam7.bin','./exam8.bin','./exam9.bin','./manifest.json','./icon-192.png','./icon-512.png'];
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)))});
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(a=>Promise.all(a.filter(x=>x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(n=>{let c=n.clone();caches.open(CACHE).then(x=>x.put(e.request,c));return n}).catch(()=>caches.match('./index.html'))))});
